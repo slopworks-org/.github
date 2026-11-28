@@ -6,6 +6,8 @@
 # checked in the PR's commits too: squashing turns every other commit author
 # into a `Co-authored-by:` trailer, and a commit message can carry one already.
 #
+# Include `deps` in `scopes` when the repo uses Dependabot (`chore(deps):`).
+#
 # Call it from a repo (`.github/workflows/pr-title.yml`):
 #
 #   name: PR title
@@ -88,22 +90,27 @@ jobs:
               /\b(cursoragent@cursor\.com|amp@ampcode\.com|qwen-coder@alibabacloud\.com|copilot@github\.com)\b/i,
               /\d+\+(copilot|copilot-swe-agent|devin-ai-integration|factory-droid|gemini-code-assist|google-labs-jules)(\[bot\])?@users\.noreply\.github\.com/i,
             ];
-            // Names agents commit under when the address is something else.
+            // Names agents commit or co-author under when the address is something else.
             const AGENT_NAME =
-              /^(claude( code)?|codex|copilot|cursor( agent)?|devin(-ai-integration)?|aider|amp|opencode|jules|gemini( code assist)?)(\[bot\])?$/i;
+              /^(claude( code)?|codex|copilot|cursor( agent)?|devin(-ai-integration)?|aider|amp|opencode|jules|windsurf|gemini( code assist)?)(\[bot\])?$/i;
 
             const PATTERNS = [
               ...AGENT_EMAIL,
               // Disclosure and session trailers, only at the start of a line.
               /^\s*(assisted-by|generated-by|ai-assisted|claude-session|copilot-session|amp-thread(-id)?)\s*:/im,
               // Footers and links back to an agent's session.
-              /generated (with|by) \[?(claude( code)?|codex|copilot|cursor|opencode)\b/i,
+              /generated (with|by) \[?(claude( code)?|codex|copilot|cursor|opencode|windsurf)\b/i,
               /claude\.ai\/code\b|ampcode\.com\/threads\/|app\.devin\.ai\/sessions\/|chatgpt\.com\/codex\/tasks\//i,
               // Claude Code's PR attribution marker ("Requested by … · project thread").
               /claude-projects-attribution/i,
             ];
+            const CO_AUTHOR = /^\s*co-authored-by\s*:\s*([^<]+?)\s*</i;
             const scan = (text) =>
-              (text ?? "").split("\n").filter((line) => PATTERNS.some((re) => re.test(line)));
+              (text ?? "").split("\n").filter((line) => {
+                if (PATTERNS.some((re) => re.test(line))) return true;
+                const match = CO_AUTHOR.exec(line);
+                return match !== null && AGENT_NAME.test(match[1].trim());
+              });
 
             const problems = scan(`${title}\n${body ?? ""}`).map((line) => `PR: ${line.trim()}`);
 
