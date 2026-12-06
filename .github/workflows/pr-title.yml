@@ -135,7 +135,7 @@ jobs:
             if (problems.length > 0) {
               core.setFailed(
                 "Remove the AI attribution from the PR title/body and its commits " +
-                  "(rewrite the commits under your own identity; see CLAUDE.md → Definition of done):\n" +
+                  "(rewrite the commits under your own identity; see AGENTS.md → Definition of done):\n" +
                   problems.map((p) => `  ${p}`).join("\n"),
               );
             }

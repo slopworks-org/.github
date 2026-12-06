@@ -33,6 +33,6 @@ jobs:
             jq empty "$f"
           done
 
-      - name: Verify AGENTS.md symlink
+      - name: Verify AGENTS.md
         run: |
-          [[ -L AGENTS.md && $(readlink AGENTS.md) == "CLAUDE.md" ]]
+          [[ -f AGENTS.md && ! -L AGENTS.md && ! -e CLAUDE.md ]]

@@ -9,8 +9,8 @@ Archived repos are out of scope.
 | # | What | Where |
 |---|---|---|
 | A1 | License: AGPL-3.0-or-later, never bare `AGPL-3.0` or `-only` | `LICENSE` at the root |
-| A2 | Agent instructions: commands, layout, conventions | `CLAUDE.md`, with `AGENTS.md` a symlink to it |
-| A3 | Definition of done, [copied from below](#3-definition-of-done) | `CLAUDE.md` |
+| A2 | Minimal agent instructions: check command and irreducible invariants nothing in code, types, lints, or CI enforces (no restating scripts, file trees, or configs) | `AGENTS.md` (no `CLAUDE.md`) |
+| A3 | Definition of done, [copied from below](#3-definition-of-done) | `AGENTS.md` |
 | A4 | PR title and AI-attribution check, with the repo's scopes (include `deps` if using Dependabot) | `.github/workflows/pr-title.yml` |
 | A5 | One check command, run by CI on PRs to `main`. Per-stack setup in [`stacks/`](stacks) | `.github/workflows/ci.yml` |
 | A6 | Dependabot, copied from [`templates/dependabot.yml`](templates/dependabot.yml) | `.github/dependabot.yml` |
@@ -37,18 +37,21 @@ Exceptions:
 
 ## 3. Definition of done
 
-Paste into `CLAUDE.md`, replacing `bun run check` with the repo's gate.
+Paste into `AGENTS.md`, replacing `bun run check` with the repo's gate. Keep the
+file minimal: delete anything code, types, lints, tests, or CI already enforce,
+and move release or reference guides out of root `AGENTS.md` into `docs/`.
 
 ```markdown
 ### Definition of done
 
-- **Everything in the repo is written in English** — code, comments, docs, commit messages, issues and PRs (title and body), whatever language the task was discussed in. The only exception is localization: translations into other languages.
-- **Branching:** once the repo is on GitHub (`origin` remote exists), never commit to `main` or merge locally — start each task on a fresh branch off `origin/main` named `<type>/<short-task>` (`fix/`, `feat/`, `refactor/`, `chore/`) and squash-merge on GitHub. Before the repo is on GitHub, commit straight to `main`, one logical conventional commit at a time.
-- **One cohesive change = one branch = one PR.** Ship a complete feature in one PR rather than splitting by line count, but keep unrelated refactors or separate tasks in separate PRs.
-- **PR title is the squash commit subject:** conventional commit with a required scope, enforced by `.github/workflows/pr-title.yml` (`feat`, `fix`, `refactor`, `chore`, `docs`, `test`, `ci`, `perf`, `revert`; lowercase imperative subject, no trailing period). Add new module scopes to that workflow. The body follows the PR template and describes this PR alone.
-- **No AI attribution.** No `Assisted-by:` / `Co-Authored-By: <LLM>` trailers, no agent author/committer identities, and no "Generated with …" lines in PRs or commits.
+- **English only** across code, comments, docs, commits, issues, and PRs (except localization).
+- **Branching & PRs:** never commit to `main` or merge locally; branch off `origin/main` as `<type>/<short-task>` (`fix/`, `feat/`, `refactor/`, `chore/`), one cohesive change per PR, squash-merge on GitHub.
+- **PR title & commits:** conventional commit with a required scope (enforced by `.github/workflows/pr-title.yml`; add new scopes there) and zero AI attribution in commits, PR title, or PR body.
 - **Before opening:** `bun run check` green, then open the PR and report its URL.
 ```
+
+Repos not on GitHub yet (no `origin` remote) may commit straight to `main`, one
+logical conventional commit at a time.
 
 ## 4. Merge settings
 
