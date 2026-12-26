@@ -12,7 +12,6 @@ in this repo, at a glance:
 | [`.github/pull_request_template.md`](.github/pull_request_template.md) | Default PR description, used by repos without their own |
 | [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE) | Default bug and feature forms, same rule |
 | [`scripts/repo-settings.sh`](scripts/repo-settings.sh) | Applies the merge settings and the `main` ruleset to a repo |
-| [`profile/README.md`](profile/README.md) | The org's public landing page |
 | [`LICENSE`](LICENSE) | AGPL-3.0-or-later |
 
 ## Reusable workflows
